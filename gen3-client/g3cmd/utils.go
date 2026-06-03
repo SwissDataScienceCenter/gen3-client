@@ -303,7 +303,7 @@ func GeneratePresignedURL(g3 Gen3Interface, filename string, fileMetadata common
 		if err != nil {
 			return "", "", errors.New("Error occurred when creating upload request for file " + filename + ". Details: " + err.Error())
 		}
-		endPointPostfix := commonUtils.ShepherdEndpoint + "/objects"
+		endPointPostfix := commonUtils.ShepherdEndpoint + "/objects/upload"
 		_, r, err := g3.GetResponse(&profileConfig, endPointPostfix, "POST", "", objectBytes)
 		if err != nil {
 			return "", "", errors.New("Error occurred when requesting upload URL from " + endPointPostfix + " for file " + filename + ". Details: " + err.Error())
@@ -471,6 +471,7 @@ func ProcessFilename(uploadPath string, filePath string, includeSubDirName bool,
 	filePath, err = commonUtils.GetAbsolutePath(filePath)
 	filename := filepath.Base(filePath)
 	var metadata commonUtils.FileMetadata
+	metadata.Authz = []string{}
 	if includeSubDirName {
 		uploadPath, err := commonUtils.GetAbsolutePath(uploadPath)
 		if err == nil {
